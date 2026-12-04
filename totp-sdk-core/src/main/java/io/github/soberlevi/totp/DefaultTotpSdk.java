@@ -94,7 +94,7 @@ public final class DefaultTotpSdk implements TotpSdk {
 
     @Override
     public byte[] generateQrPng(String otpAuthUri) {
-        if (otpAuthUri == null || otpAuthUri.isBlank()) {
+        if (otpAuthUri == null || otpAuthUri.trim().isEmpty()) {
             throw new IllegalArgumentException("二维码内容不能为空");
         }
         try {
@@ -145,7 +145,7 @@ public final class DefaultTotpSdk implements TotpSdk {
     }
 
     private static void validateAccountInfo(String accountInfo) {
-        if (accountInfo == null || accountInfo.isBlank()) {
+        if (accountInfo == null || accountInfo.trim().isEmpty()) {
             throw new IllegalArgumentException("账号信息不能为空");
         }
         // 身份验证器会按冒号把 label 切成 issuer 和账号名，所以直接拒绝
@@ -155,13 +155,18 @@ public final class DefaultTotpSdk implements TotpSdk {
     }
 
     private static void validateSecret(String secret) {
-        if (secret == null || secret.isBlank()) {
+        if (secret == null || secret.trim().isEmpty()) {
             throw new IllegalArgumentException("密钥不能为空");
         }
     }
 
     private static String urlEncode(String value) {
-        // URLEncoder 是表单编码，空格变 '+'，URI 里要 %20
-        return URLEncoder.encode(value, StandardCharsets.UTF_8).replace("+", "%20");
+        try {
+            // URLEncoder 是表单编码，空格变 '+'，URI 里要 %20
+            return URLEncoder.encode(value, StandardCharsets.UTF_8.name()).replace("+", "%20");
+        } catch (java.io.UnsupportedEncodingException e) {
+            // UTF-8 在每个 JVM 上都保证存在
+            throw new IllegalStateException("UTF-8 不可用", e);
+        }
     }
 }

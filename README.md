@@ -70,7 +70,7 @@ public class LoginService {
 
 ## 构建
 
-需要 JDK 17+、Maven 3.9+：
+需要 JDK 8+、Maven 3.6.3+（Spring Boot 2.7.18）：
 
     mvn test
     mvn install
