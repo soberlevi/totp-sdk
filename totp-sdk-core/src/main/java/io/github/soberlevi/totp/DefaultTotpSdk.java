@@ -36,7 +36,7 @@ public final class DefaultTotpSdk implements TotpSdk {
     private static final int DIGITS = 6;
     private static final int PERIOD_SECONDS = 30;
     private static final int ALLOWED_DISCREPANCY = 1;
-    private static final int SECRET_BYTES = 20;
+    private static final int SECRET_BYTES = 10;
     private static final int QR_SIZE = 256;
 
     private final TimeBasedOneTimePasswordGenerator generator;

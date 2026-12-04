@@ -25,7 +25,7 @@ class DefaultTotpSdkTest {
     void generateReturnsSecretUriAndQr() {
         Enrollment enrollment = sdk.generate("张三");
         assertEquals("张三", enrollment.accountInfo());
-        assertEquals(32, enrollment.secret().length());
+        assertEquals(16, enrollment.secret().length());
         assertTrue(enrollment.otpAuthUri().startsWith("otpauth://totp/"));
         assertTrue(enrollment.otpAuthUri().contains("secret=" + enrollment.secret()));
         assertFalse(enrollment.otpAuthUri().contains("issuer"));
